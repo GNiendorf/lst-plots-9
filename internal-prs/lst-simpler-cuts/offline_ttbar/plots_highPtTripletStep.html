@@ -1,0 +1,871 @@
+<html>
+ <head>
+  <title>Tracking validation </title>
+ </head>
+ <body>
+  ttbar PU200, 500 events, workflow 34634.711, tracking-only steps sample 
+  <br/>
+  <br/>
+  <table>   <tr>
+   <td>Seeds</td>
+   <td>Built tracks</td>
+   <td>All tracks</td>
+   <td>High purity tracks</td>
+   <td>All tracks by originalAlgo</td>
+   <td>High purity all tracks by originalAlgo</td>
+   <td>All tracks by algoMask</td>
+   <td>High purity all tracks by algoMask</td>
+   <td>All tracks (TP pT &lt; 0.9 GeV)</td>
+   <td>High purity tracks (TP pT &lt; 0.9 GeV)</td>
+   <td>All tracks by originalAlgo (TP pT &lt; 0.9 GeV)</td>
+   <td>High purity tracks by originalAlgo (TP pT &lt; 0.9 GeV)</td>
+   <td>All tracks by algoMask (TP pT &lt; 0.9 GeV)</td>
+   <td>High purity tracks by algoMask (TP pT &lt; 0.9 GeV)</td>
+   <td>All tracks (TP |eta| &gt; 2.7)</td>
+   <td>High purity tracks (TP |eta| &gt; 2.7)</td>
+   <td>All tracks (all TPs)<sup>1</sup></td>
+   <td>High purity tracks (all TPs)<sup>2</sup></td>
+   <td>Tracks from PV<sup>3</sup></td>
+   <td>High purity tracks from PV<sup>4</sup></td>
+   <td>Tracks from PV (all TPs)<sup>5</sup></td>
+   <td>High purity tracks from PV (all TPs)<sup>6</sup></td>
+   <td>All tracks (B-hadron TPs)<sup>7</sup></td>
+   <td>High purity tracks (B-hadron TPs)<sup>8</sup></td>
+   <td>All tracks by originalAlgo (B-hadron TPs)</td>
+   <td>High purity all tracks by originalAlgo (B-hadron TPs)</td>
+   <td>All tracks by algoMask (B-hadron TPs)</td>
+   <td>High purity tracks by algoMask (B-hadron TPs)</td>
+   <td>allTPEffic_highPurityByOriginalAlgo</td>
+   <td>allTPEffic_ByOriginalAlgo</td>
+   <td>seeding_seedspixelsonly</td>
+   <td>seeding_seedspixelswithlst</td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/effandfakePtEtaPhi.png">effandfakePtEtaPhi.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/effandfakeDxyDzBS.png">effandfakeDxyDzBS.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/effandfakeHitsLayers.png">effandfakeHitsLayers.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/effandfakePos.png">effandfakePos.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/effandfakeDeltaRPU.png">effandfakeDeltaRPU.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_allTPEffic_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_allTPEffic_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_fromPV_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_bhadron_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_allTPEffic_highPurityByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_allTPEffic_ByOriginalAlgo_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/duplicateAlgo.png">duplicateAlgo.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakePtEtaPhi.png">dupandfakePtEtaPhi.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakeDxyDzBS.png">dupandfakeDxyDzBS.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakeHitsLayers.png">dupandfakeHitsLayers.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakePos.png">dupandfakePos.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakeDeltaRPU.png">dupandfakeDeltaRPU.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakeChi2Seeding.png">dupandfakeChi2Seeding.png</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_building_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/dupandfakeSeeding.html">dupandfakeSeeding.html</a></td>
+   </tr>
+   <tr>
+    <td><a href="plots_seeding_seeds_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_building_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_seeding_seedspixelsonly_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+    <td><a href="plots_seeding_seedspixelswithlst_highPtTripletStep/hitsAndPt.png">hitsAndPt.png</a></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurity_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_ByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpPtLess09_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_bhadron_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/effandfakeDxyDzPV.png">effandfakeDxyDzPV.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/dupandfakeDxyDzPV.png">dupandfakeDxyDzPV.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/pvassociation1.png">pvassociation1.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_bhadron_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_bhadron_highPurity_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_bhadron_ByOriginalAlgo_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_bhadron_highPurityByOriginalAlgo_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_bhadron_ByAlgoMask_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td><a href="plots_bhadron_highPurityByAlgoMask_highPtTripletStep/pvassociation2.png">pvassociation2.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/dedx.png">dedx.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td><a href="plots_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_highPurity_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_ByAlgoMask_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_highPurityByAlgoMask_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_tpEtaGreater2p7_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_tpEtaGreater2p7_highPurity_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td><a href="plots_fromPVAllTP_highPurity_highPtTripletStep/tuning.png">tuning.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/pulls.png">pulls.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/pulls.png">pulls.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/pulls.png">pulls.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/pulls.png">pulls.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/resolutionsEta.png">resolutionsEta.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/resolutionsEta.png">resolutionsEta.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/resolutionsEta.png">resolutionsEta.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/resolutionsEta.png">resolutionsEta.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/resolutionsPhi.png">resolutionsPhi.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/resolutionsPhi.png">resolutionsPhi.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/resolutionsPhi.png">resolutionsPhi.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/resolutionsPhi.png">resolutionsPhi.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+   <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_ByOriginalAlgo_highPtTripletStep/resolutionsPt.png">resolutionsPt.png</a></td>
+    <td><a href="plots_highPurityByOriginalAlgo_highPtTripletStep/resolutionsPt.png">resolutionsPt.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td><a href="plots_fromPV_highPtTripletStep/resolutionsPt.png">resolutionsPt.png</a></td>
+    <td><a href="plots_fromPV_highPurity_highPtTripletStep/resolutionsPt.png">resolutionsPt.png</a></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+   </tr>
+  </table>
+  <a href="plots_seeding_seeds_highPtTripletStep">Browse Folder</a>
+  <br/>  Details:</br>
+  <sup>1)</sup> All tracks, efficiency denominator contains all TrackingParticles<br/>
+  <sup>2)</sup> High purity tracks, efficiency denominator contains all TrackingParticles<br/>
+  <sup>3)</sup> Tracks from reco PV vs. TrackingParticles from gen PV (fake rate includes pileup tracks)<br/>
+  <sup>4)</sup> High purity tracks from reco PV vs. TrackingParticles from gen PV (fake rate includes pileup tracks)<br/>
+  <sup>5)</sup> Tracks from reco PV, fake rate numerator contains all TrackingParticles (separates fake tracks from pileup tracks)<br/>
+  <sup>6)</sup> High purity tracks from reco PV, fake rate numerator contains all TrackingParticles (separates fake tracks from pileup tracks)<br/>
+  <sup>7)</sup> All tracks, efficiency denominator contains only TrackingParticles from B-hadron decays<br/>
+  <sup>8)</sup> High purity tracks, efficiency denominator contains only TrackingParticles from B-hadron decays<br/>
+ </body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Line test and curvature test in LST, notes</title><style>:root{color-scheme:light;--lst:#9a4b00;--lstbg:#fdeedd;--gen:#0b5f66;--genbg:#ddf2f3;--line:#d5d8dc;--ink:#1d2329;--dim:#5a636d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:1060px;padding:20px 18px 60px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2.2em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.06rem;margin:1.6em 0 .4em}
+h2 a.self,h3 a.self{color:var(--dim);text-decoration:none;font-weight:400;margin-left:.4em}
+p,ul,ol{margin:.5em 0 .8em;max-width:78ch}
+li{margin:.25em 0}
+a{color:#1a56b0}
+.ver{color:var(--dim);margin:0 0 1em}
+nav{background:#f5f6f8;border:1px solid var(--line);border-radius:8px;padding:.6em 1em;margin:1em 0}
+nav ol{margin:.2em 0;padding-left:1.4em}
+nav ol ul{padding-left:1.1em;list-style:none}
+.tag{display:inline-block;border-radius:4px;padding:0 .45em;font-weight:700;font-size:.92em;white-space:nowrap}
+.tag.lst{background:var(--lstbg);color:var(--lst);border:1px solid var(--lst)}
+.tag.gen{background:var(--genbg);color:var(--gen);border:1px solid var(--gen)}
+.tag.chk{background:#fff;color:#a01818;border:1px dashed #a01818}
+figure{margin:1.2em 0}
+figcaption{font-size:.95rem;margin-bottom:.45em}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:.34em .6em;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+td{white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:#f5f6f8;vertical-align:bottom}
+thead th.lst{background:var(--lstbg);color:var(--lst)}
+thead th.gen{background:var(--genbg);color:var(--gen)}
+thead th[colspan]{text-align:center}
+tbody th{text-align:left;font-weight:400;min-width:12.5em;background:#fff;position:sticky;left:0}
+tbody tr.grp th{background:#eceef1;font-weight:700;position:static}
+.side td:nth-child(4),.side2 td:nth-child(3),.side2 thead tr:first-child th:nth-child(2),.side thead tr:first-child th:nth-child(2),.side5 td:nth-child(5),.side5 thead tr:first-child th:nth-child(2){border-right:2px solid #9aa1a9}
+table.txt td,table.txt th{text-align:left;white-space:normal}
+table.txt td{min-width:11em}
+table.txt td.num{min-width:3em}
+.phone{display:none}
+small,.note{color:var(--dim);font-size:.85rem}
+.n{white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:1em 0}
+.pair.small{max-width:780px}
+.pair figure{margin:0;border:1px solid var(--line);border-top-width:4px;border-radius:6px;padding:8px 10px 10px}
+.pair figure.lst{border-top-color:var(--lst)}
+.pair figure.gen{border-top-color:var(--gen)}
+.pair img{display:block;width:100%;height:auto}
+.box{border-left:4px solid #a01818;background:#fbf1f1;padding:.5em .9em;margin:1em 0;max-width:80ch}
+.box.test{border-left-color:#7a5b00;background:#fbf6e6}
+.miss{color:#fff;background:#d00}
+@media(max-width:700px){.phone{display:block;color:var(--dim);font-size:.85rem}table.txt td{min-width:8.5em}body{padding:14px 12px 40px;font-size:15px}.pair{grid-template-columns:1fr}tbody th{min-width:9.2em;max-width:10.5em}table{font-size:.84rem}th,td{padding:.32em .45em}}
+@media print{nav,a.self{display:none}figure{break-inside:avoid}}
+.box.todo{border-left-color:#5b2a8c;background:#f4effa}
+p.plots{max-width:none}.eq{margin:.6em 0 .9em 1.5em;font-family:Georgia,"Times New Roman",serif;font-size:1.08em}.miss{color:#c00}</style></head>
+<body><header><h1>One line test and one curvature test in LST, notes</h1>
+<p class="ver">Version 1, 29 December 2026, for commit 74f3d5e2509df8176669093084a2be9ec004c52f. The PR is on top of <a href="https://github.com/SegmentLinking/cmssw/pull/327">#327</a>, which makes tracks from triplets (T3) in LST, and <a href="https://github.com/SegmentLinking/cmssw/pull/328">#328</a>, which trains the final track selection of the HLT again. "Previous cuts" always means with these two, "new cuts" with this PR as well.</p>
+<p>LST builds T3s, T4s and T5s from three, four and five layers. This PR replaces their geometric cuts, which had a limit for every combination of layers or bin of η, by two tests that are the same everywhere. The DNNs behind the cuts are trained again.</p><p class="phone">On a narrow screen the tables scroll sideways.</p></header>
+<nav aria-label="Contents"><b>Contents</b><ol><li><a href="#what">What is measured where</a></li><li><a href="#result">Release, previous cuts and new cuts</a></li><li><a href="#cuts">The previous and the new cuts</a></li><li><a href="#t5">T5s and T4s in front of the DNNs</a></li><li><a href="#dnn">The DNNs and their training</a></li><li><a href="#worse">What gets worse</a></li><li><a href="#offline">Offline tracking</a></li><li><a href="#timing">Timing and memory</a></li><li><a href="#tried">Why the limit is 5σ</a></li></ol></nav>
+<h2 id="what">1. What is measured where <a class="self" href="#what" aria-label="link to this section">#</a></h2>
+<p>Unless something else is written, everything is measured on <code>hltGeneralTracks</code> of the Phase-2 HLT, GPU menu, in CMSSW_20_1_X_2026-12-22-1100. The three versions always run on the same events.</p>
+<ul><li><b>Efficiency.</b> Charged particles of the hard interaction with pT above 0.9 GeV, |η| below 3.5 and a production vertex with |z| below 30 cm, by the radius r of this vertex. For the Higgs sample only particles from the decay with pT above 1 GeV, for the muon samples only the displaced muons with |η| below 2.4. A particle is found if a track has more than 75% of its hits from it.</li>
+<li><b>Right hits.</b> Hits of the track that come from the particle. A particle can still be found when its T5 is lost, by a shorter track. So the efficiency is also given for tracks with at least 8 and at least 10 right hits.</li>
+<li><b>Fake track.</b> A track with at most 75% of its hits from one particle. All pileup collisions count. The same definition is used for fake T4s and T5s, with their eight and ten hits.</li><li><b>Duplicate.</b> The duplicates per event are the further tracks of particles that are already found. The duplicate rate is the one of the validation plots, which counts all tracks of a particle with more than one.</li>
+<li><b>Error of a change (±).</b> Statistical, from the particles found by only one of the two versions, or from the change per event.</li></ul>
+<figure class="tab"><figcaption>Samples, all with 200 pileup.</figcaption><div class="scroll" tabindex="0"><table class="txt"><thead><tr><th>sample</th><th>dataset</th><th>events</th></tr></thead><tbody>
+<tr><th scope="row">ttbar</th><td>/RelValTTbar_14TeV/CMSSW_20_0_0_pre1-PU_150X_mcRun4_realistic_v1_STD_D121_RegeneratedGS_PU-v1/GEN-SIM-DIGI-RAW</td><td>646</td></tr>
+<tr><th scope="row">QCD, pT-hat 1800 to 2400 GeV</th><td>/RelValQCD_Pt_1800_2400_14/CMSSW_20_0_0_pre1-PU_150X_mcRun4_realistic_v1_STD_D121_RegeneratedGS_PU-v1/GEN-SIM-DIGI-RAW</td><td>1000</td></tr>
+<tr><th scope="row">displaced Higgs decays, H → SS → 4b, m<sub>S</sub> 60 GeV, cτ 10 cm</th><td>/HiddenGluGluH_mH-125_Phi-60_ctau-100_bbbb_TuneCP5_14TeV-pythia8/Phase2Fall26DIGI-PU200_200X_mcRun4_realistic_v1-v2/GEN-SIM-DIGI-RAW</td><td>400</td></tr>
+<tr><th scope="row">displaced muons, pT 2 to 100 GeV</th><td>/DisplacedMuons_Pt-{2To10,10To30,30To100}_Dxy-0To3000-gun/Phase2Fall26DIGI-PU200_200X_mcRun4_realistic_v1-v2/GEN-SIM-DIGI-RAW</td><td>975</td></tr>
+<tr><th scope="row">displaced H → 4μ, cτ 1.5 m</th><td>/HTo2LongLivedTo4mu_MH-125_MFF-25_CTau-1500mm_TuneCP5_14TeV-pythia8/Phase2Fall26DIGI-PU200_200X_mcRun4_realistic_v1-v1/GEN-SIM-DIGI-RAW</td><td>609</td></tr>
+</tbody></table></div></figure>
+
+<p>No event of this table is in a training of this PR. The displaced Higgs events were looked at while the cuts were chosen. The others were used for no choice in this PR.</p>
+<h2 id="result">2. Release, previous cuts and new cuts <a class="self" href="#result" aria-label="link to this section">#</a></h2>
+<figure class="tab"><figcaption>Efficiency [%] by the vertex radius, and rates.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>91.41</td><td>91.73</td><td>91.85</td><td>+0.12 ± 0.03</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>76.33</td><td>80.56</td><td>80.65</td><td>+0.10 ± 0.23</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>73.38</td><td>82.86</td><td>82.75</td><td>−0.11 ± 0.29</td></tr>
+<tr><th scope="row">r 30 to 60 cm</th><td>53.01</td><td>75.50</td><td>75.96</td><td>+0.46 ± 0.61</td></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>71.46</td><td>80.69</td><td>80.76</td><td>+0.07 ± 0.18</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>0.87</td><td>1.11</td><td>1.11</td><td></td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>1.02</td><td>1.19</td><td>1.10</td><td></td></tr>
+<tr><th scope="row">fakes per event</th><td>17.10</td><td>22.26</td><td>22.24</td><td>−0.02 ± 0.11</td></tr>
+<tr><th scope="row">true tracks per event</th><td>1946.35</td><td>1983.30</td><td>1985.11</td><td>+1.81 ± 0.21</td></tr>
+<tr><th scope="row">duplicates per event</th><td>9.99</td><td>11.98</td><td>11.07</td><td>−0.92 ± 0.10</td></tr>
+<tr><th scope="row">tracks with at most half of their hits from one particle, per event</th><td>4.47</td><td>8.69</td><td>8.86</td><td>+0.17 ± 0.07</td></tr>
+<tr><th scope="row">fakes above 10 GeV per event</th><td>0.13</td><td>0.47</td><td>0.49</td><td>+0.02 ± 0.02</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>90.37</td><td>91.11</td><td>91.33</td><td>+0.23 ± 0.04</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>77.77</td><td>82.91</td><td>83.21</td><td>+0.30 ± 0.19</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>72.08</td><td>79.92</td><td>80.32</td><td>+0.40 ± 0.18</td></tr>
+<tr><th scope="row">r 30 to 60 cm</th><td>43.58</td><td>60.01</td><td>62.79</td><td>+2.78 ± 0.36</td></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>65.63</td><td>75.19</td><td>76.21</td><td>+1.03 ± 0.14</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>1.05</td><td>1.29</td><td>1.28</td><td></td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>1.00</td><td>1.18</td><td>1.10</td><td></td></tr>
+<tr><th scope="row">fakes per event</th><td>20.96</td><td>26.23</td><td>26.06</td><td>−0.17 ± 0.10</td></tr>
+<tr><th scope="row">true tracks per event</th><td>1970.74</td><td>2010.45</td><td>2012.93</td><td>+2.48 ± 0.17</td></tr>
+<tr><th scope="row">duplicates per event</th><td>9.95</td><td>12.00</td><td>11.21</td><td>−0.79 ± 0.07</td></tr>
+<tr><th scope="row">tracks with at most half of their hits from one particle, per event</th><td>6.72</td><td>11.07</td><td>11.17</td><td>+0.10 ± 0.08</td></tr>
+<tr><th scope="row">fakes above 10 GeV per event</th><td>1.99</td><td>2.48</td><td>2.50</td><td>+0.03 ± 0.05</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Efficiency [%] for tracks with at least 10 right hits.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>51.77</td><td>53.20</td><td>53.34</td><td>+0.14 ± 0.19</td></tr>
+<tr><th scope="row">without electrons</th><td>56.00</td><td>58.07</td><td>58.58</td><td>+0.51 ± 0.21</td></tr>
+<tr><th scope="row">electrons</th><td>45.52</td><td>45.99</td><td>45.59</td><td>−0.39 ± 0.34</td></tr>
+<tr><th scope="row">prompt</th><td>83.47</td><td>83.63</td><td>83.78</td><td>+0.15 ± 0.04</td></tr>
+<tr><th scope="row">prompt, pT 20 to 50 GeV</th><td>87.00</td><td>87.28</td><td>87.79</td><td>+0.50 ± 0.24</td></tr>
+<tr><th scope="row">prompt, pT above 50 GeV</th><td>81.25</td><td>80.43</td><td>82.07</td><td>+1.63 ± 0.77</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>41.38</td><td>45.08</td><td>44.79</td><td>−0.29 ± 0.12</td></tr>
+<tr><th scope="row">without electrons</th><td>44.01</td><td>48.72</td><td>48.67</td><td>−0.05 ± 0.14</td></tr>
+<tr><th scope="row">electrons</th><td>37.66</td><td>39.92</td><td>39.29</td><td>−0.63 ± 0.20</td></tr>
+<tr><th scope="row">prompt</th><td>84.30</td><td>84.71</td><td>84.96</td><td>+0.25 ± 0.04</td></tr>
+<tr><th scope="row">prompt, pT 20 to 50 GeV</th><td>86.74</td><td>87.15</td><td>87.52</td><td>+0.37 ± 0.17</td></tr>
+<tr><th scope="row">prompt, pT above 50 GeV</th><td>76.67</td><td>79.02</td><td>80.19</td><td>+1.17 ± 0.26</td></tr>
+<tr class="grp"><th colspan="5">displaced Higgs decays</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>47.73</td><td>53.93</td><td>54.42</td><td>+0.49 ± 0.21</td></tr>
+<tr><th scope="row">without electrons</th><td>49.04</td><td>56.04</td><td>56.76</td><td>+0.72 ± 0.22</td></tr>
+<tr><th scope="row">electrons</th><td>41.30</td><td>43.61</td><td>42.95</td><td>−0.66 ± 0.56</td></tr>
+<tr class="grp"><th colspan="5">displaced muons</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>1.74</td><td>3.19</td><td>3.95</td><td>+0.75 ± 0.24</td></tr>
+<tr class="grp"><th colspan="5">muons of displaced H → 4μ decays</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>24.49</td><td>37.03</td><td>40.34</td><td>+3.31 ± 0.59</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Efficiency [%] for tracks with at least 8 right hits.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>65.54</td><td>68.32</td><td>67.90</td><td>−0.42 ± 0.20</td></tr>
+<tr><th scope="row">without electrons</th><td>67.45</td><td>70.88</td><td>70.93</td><td>+0.05 ± 0.22</td></tr>
+<tr><th scope="row">electrons</th><td>62.72</td><td>64.54</td><td>63.43</td><td>−1.11 ± 0.37</td></tr>
+<tr><th scope="row">prompt</th><td>86.65</td><td>86.88</td><td>87.00</td><td>+0.11 ± 0.03</td></tr>
+<tr><th scope="row">prompt, pT 20 to 50 GeV</th><td>88.94</td><td>89.01</td><td>89.22</td><td>+0.22 ± 0.16</td></tr>
+<tr><th scope="row">prompt, pT above 50 GeV</th><td>83.70</td><td>84.51</td><td>85.05</td><td>+0.54 ± 0.67</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>58.25</td><td>61.83</td><td>61.79</td><td>−0.04 ± 0.13</td></tr>
+<tr><th scope="row">without electrons</th><td>60.17</td><td>64.64</td><td>64.75</td><td>+0.11 ± 0.15</td></tr>
+<tr><th scope="row">electrons</th><td>55.51</td><td>57.85</td><td>57.60</td><td>−0.26 ± 0.23</td></tr>
+<tr><th scope="row">prompt</th><td>86.79</td><td>87.29</td><td>87.50</td><td>+0.21 ± 0.04</td></tr>
+<tr><th scope="row">prompt, pT 20 to 50 GeV</th><td>88.53</td><td>88.88</td><td>89.26</td><td>+0.38 ± 0.15</td></tr>
+<tr><th scope="row">prompt, pT above 50 GeV</th><td>79.00</td><td>81.48</td><td>82.29</td><td>+0.82 ± 0.24</td></tr>
+<tr class="grp"><th colspan="5">displaced Higgs decays</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>59.65</td><td>67.07</td><td>67.65</td><td>+0.58 ± 0.21</td></tr>
+<tr><th scope="row">without electrons</th><td>59.82</td><td>68.20</td><td>68.96</td><td>+0.77 ± 0.22</td></tr>
+<tr><th scope="row">electrons</th><td>58.81</td><td>61.56</td><td>61.23</td><td>−0.33 ± 0.65</td></tr>
+<tr class="grp"><th colspan="5">displaced muons</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>3.72</td><td>11.56</td><td>12.14</td><td>+0.58 ± 0.33</td></tr>
+<tr class="grp"><th colspan="5">muons of displaced H → 4μ decays</th></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>37.19</td><td>55.30</td><td>58.12</td><td>+2.83 ± 0.57</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Displaced signals, efficiency [%], tracks of any length.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">displaced Higgs decays</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>89.59</td><td>90.35</td><td>90.41</td><td>+0.06 ± 0.05</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>70.04</td><td>80.25</td><td>80.31</td><td>+0.06 ± 0.23</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>64.04</td><td>79.73</td><td>80.69</td><td>+0.96 ± 0.37</td></tr>
+<tr><th scope="row">r 30 to 60 cm</th><td>47.01</td><td>69.18</td><td>69.84</td><td>+0.67 ± 0.91</td></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>66.12</td><td>79.14</td><td>79.56</td><td>+0.41 ± 0.20</td></tr>
+<tr class="grp"><th colspan="5">displaced muons</th></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>50.67</td><td>80.00</td><td>80.00</td><td>+0.00 ± 3.27</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>8.33</td><td>55.93</td><td>57.22</td><td>+1.30 ± 0.89</td></tr>
+<tr><th scope="row">r 30 to 60 cm</th><td>1.72</td><td>23.22</td><td>23.40</td><td>+0.18 ± 0.46</td></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>5.92</td><td>35.95</td><td>36.47</td><td>+0.52 ± 0.43</td></tr>
+<tr class="grp"><th colspan="5">muons of displaced H → 4μ decays</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>94.74</td><td>100.00</td><td>100.00</td><td>+0.00 ± 2.63</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>80.21</td><td>93.83</td><td>94.09</td><td>+0.26 ± 0.68</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>46.44</td><td>82.89</td><td>84.73</td><td>+1.83 ± 0.84</td></tr>
+<tr><th scope="row">r 30 to 60 cm</th><td>16.81</td><td>59.66</td><td>58.82</td><td>−0.84 ± 0.74</td></tr>
+<tr><th scope="row">r 2.5 to 60 cm</th><td>48.50</td><td>79.63</td><td>80.19</td><td>+0.57 ± 0.45</td></tr>
+</tbody></table></div></figure>
+
+<p>Plots of <a href="../hlt_ttbar/plots_hlt.html">ttbar</a> and <a href="../hlt_qcd/plots_hlt.html">QCD</a> with all tracking variables, and of the <a href="../displaced/index.html">displaced samples</a>.</p>
+<h2 id="cuts">3. The previous and the new cuts <a class="self" href="#cuts" aria-label="link to this section">#</a></h2>
+<p>Every layer has a pair of hits, and the cuts use one hit of each pair, called anchor hit. In the transverse plane a track is a circle, and z grows in proportion to the path length s along it.</p>
+<h3>New cuts</h3>
+<p><b>Line test, for T3s, T4s and T5s.</b> A straight line z = z<sub>0</sub> + s cot θ is fitted through the 3, 4 or 5 anchor hits.</p>
+<p class="eq">χ² = Σ (z<sub>i</sub> − z<sub>0</sub> − s<sub>i</sub> cot θ)² / σ<sub>i</sub>² &lt; 9, 11.8 and 14.2 for 3, 4 and 5 hits</p>
+<p>σ<sub>i</sub> has two parts, the length of the strip or macro-pixel divided by √12, as the track sees it, and the scattering in the layers. The three limits have the same probability for one, two and three degrees of freedom, the one of three standard deviations.</p>
+<p><b>Curvature test, for T4s and T5s.</b> The circle through the first three anchor hits and the circle through the last three have to have the same curvature κ = 1/R.</p>
+<p class="eq">(κ<sub>first</sub> − κ<sub>last</sub>)² &lt; 25 σ², &nbsp; σ² = Σ (∂Δκ/∂u<sub>i</sub>)² σ<sub>u,i</sub>² + scattering</p>
+<p>u is the direction across the track. σ<sub>u</sub> is the strip pitch divided by √12, and the length of the strip or macro-pixel where the track sees a part of it, in the endcap and in the tilted barrel. The scattering angle in a layer goes as 1/pT, as the curvature does, so it is a constant (0.3 cm) times κ. It goes to zero for a straight track.</p>
+<p><b>A T5 has to pass both tests twice</b>, with its first four anchor hits and with all five. Its two T3s share only the third hit. With all five hits alone, two arcs with the same curvature could meet there with a kink. In front of the T5 DNN the test with the first four hits alone removes 65% (ttbar) and 91% (QCD) of the fake T5s that pass with all five, and 0.5% of the T5s with ten right hits.</p>
+<h3>Previous cuts</h3>
+<figure class="tab"><figcaption>Cuts on T3s, T4s and T5s.</figcaption><div class="scroll" tabindex="0"><table class="txt"><thead><tr><th></th><th>previous cuts</th><th>new cuts</th></tr></thead><tbody>
+<tr><th scope="row"><b>T3</b>, r-z</th><td>tuned χ² cuts, 25 limits by layers, 3.1 to 458</td><td>line test, χ² &lt; 9</td></tr>
+<tr><th scope="row"><b>T3</b>, bending</th><td>angle between the directions from the first to the second and to the third hit, at most the one of a track of about 0.8 GeV</td><td>none, the pT cut acts through the segments of the T3</td></tr>
+<tr><th scope="row"><b>T4</b>, r-z</th><td>tuned χ² cuts, 25 limits in steps of 0.1 in |η|, 5.5 to 82</td><td>line test, χ² &lt; 11.8</td></tr>
+<tr><th scope="row"><b>T4</b>, transverse plane</th><td>Δβ cut</td><td>curvature test, 5σ, and pT &gt; 0.8 GeV from the mean radius of its two T3s</td></tr>
+<tr><th scope="row"><b>T5</b>, r-z</th><td>tuned χ² cuts, 17 limits by layers, 7.6 to 53, no limit for three combinations of endcap layers</td><td>line test, χ² &lt; 11.8 with four and 14.2 with five hits</td></tr>
+<tr><th scope="row"><b>T5</b>, transverse plane</th><td>Δβ cut for two sets of four hits</td><td>curvature test, 5σ, with four and with five hits</td></tr>
+</tbody></table></div></figure>
+
+<p>The Δβ cut compares two short pieces of the track, the first two hits and the last two of four. β is the angle between such a piece and the line from the first to the last hit. Both angles are the same on a circle, after a correction for the length of the pieces. The limit in the barrel was</p>
+<p class="eq">Δβ² &lt; 2 (0.2 mm / L)² + (4 θ<sub>0</sub> / min(pT, 7 GeV))², &nbsp; θ<sub>0</sub> about 15 MeV times the root of the material between the pieces</p>
+<p>L is the distance of two layers. The first term is for the hits, the second one for scattering, at four standard deviations. The pT in it stops at 7 GeV, so the window stays as wide for a track of 100 GeV as for one of 7 GeV.</p>
+<p><b>Which objects are built.</b> T3s that passed only a wider version of the bending cut could be used in T5s only. All T3s can now be used in T4s and with a pixel seed too. T4 duplicates are removed once, among all T4s, and not in two passes.</p>
+<p><b>Code.</b> 2,676 lines of C++ go and 300 come, without the weights of the DNNs and the analysis tools. The tuned χ² cuts had 890 lines, with one branch for every combination of layers, the Δβ cuts 693, and the bending cut with its values in the segments 174.</p>
+<h2 id="t5">4. T5s and T4s in front of the DNNs <a class="self" href="#t5" aria-label="link to this section">#</a></h2>
+<p>These are the candidates in front of the T5 DNN and the T4 DNN, not the final fake tracks. The DNNs reject most of these fakes anyway, so fewer of them save time and do not lower the fake rate by the same factor.</p>
+<figure class="tab"><figcaption>T5s in front of the T5 DNN per event, 500 ttbar and 500 QCD events of the training samples.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>previous cuts</th><th>new cuts</th></tr></thead><tbody>
+<tr class="grp"><th colspan="3">ttbar</th></tr>
+<tr><th scope="row">all</th><td>13.8k</td><td>12.4k</td></tr>
+<tr><th scope="row">fake T5s</th><td>3.7k</td><td>2.3k</td></tr>
+<tr><th scope="row">all ten hits from one particle</th><td>5.4k</td><td>5.5k</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>128</td><td>82</td></tr>
+<tr class="grp"><th colspan="3">QCD</th></tr>
+<tr><th scope="row">all</th><td>123.2k</td><td>35.7k</td></tr>
+<tr><th scope="row">fake T5s</th><td>111.5k</td><td>24.7k</td></tr>
+<tr><th scope="row">all ten hits from one particle</th><td>5.5k</td><td>5.6k</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>51.3k</td><td>10.3k</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>T4s in front of the T4 DNN per event, 100 ttbar and 24 QCD events of the training samples.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>previous cuts</th><th>new cuts</th></tr></thead><tbody>
+<tr class="grp"><th colspan="3">ttbar</th></tr>
+<tr><th scope="row">fake T4s</th><td>1005</td><td>896</td></tr>
+<tr><th scope="row">at least 75% of the hits from one particle</th><td>138</td><td>151</td></tr>
+<tr class="grp"><th colspan="3">QCD</th></tr>
+<tr><th scope="row">fake T4s</th><td>15.9k</td><td>5.7k</td></tr>
+<tr><th scope="row">at least 75% of the hits from one particle</th><td>132</td><td>147</td></tr>
+</tbody></table></div></figure>
+
+<p>QCD jets have many hits close to each other, and hits of neighbouring particles are easily joined to a T5 with a high pT. The Δβ window does not get narrower above 7 GeV, so these T5s passed.</p>
+<figure class="tab"><figcaption>T5s with all ten hits from one particle that pass the cuts [%], out of all pairs of T3s with a common hit pair, 100 ttbar events.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>T5s</th><th>previous cuts</th><th>new cuts</th><th>change</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">without electrons</th></tr>
+<tr><th scope="row">pT 0.8 to 2 GeV</th><td>13758</td><td>97.4</td><td>97.7</td><td>+0.28 ± 0.37</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>6975</td><td>97.6</td><td>96.9</td><td>−0.76 ± 0.41</td></tr>
+<tr><th scope="row">pT 5 to 20 GeV</th><td>4259</td><td>97.7</td><td>96.1</td><td>−1.57 ± 0.39</td></tr>
+<tr><th scope="row">pT above 20 GeV</th><td>726</td><td>94.8</td><td>90.4</td><td>−4.41 ± 1.86</td></tr>
+<tr class="grp"><th colspan="5">electrons</th></tr>
+<tr><th scope="row">pT 0.8 to 2 GeV</th><td>1295</td><td>95.8</td><td>88.5</td><td>−7.26 ± 2.36</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>729</td><td>95.5</td><td>91.1</td><td>−4.39 ± 3.59</td></tr>
+<tr><th scope="row">pT 5 to 20 GeV</th><td>354</td><td>94.1</td><td>84.5</td><td>−9.60 ± 4.66</td></tr>
+</tbody></table></div></figure>
+
+<p>Both cuts are applied to the same pairs of T3s here. The number of T5s per event above also depends on which T3s are built. A particle often has several such T5s. Without electrons, 99.0 to 99.4% of the particles in these four ranges keep at least one, with the previous cuts 99.4 to 100%.</p>
+<h2 id="dnn">5. The DNNs and their training <a class="self" href="#dnn" aria-label="link to this section">#</a></h2>
+<p>The DNNs were trained on the candidates that passed the previous cuts. With other cuts in front they see other candidates, so they are trained again. Inputs and layers stay. The samples are 500 ttbar and 500 QCD events with 200 pileup. The T3 DNN also gets the true displaced T3s of 653 events with a displaced muon. All commands are in the README of <code>analysis/DNN</code>.</p>
+<ul><li><b>T3, T4 and T5 DNN.</b> The training continues from the present weights. The cuts in the bins of pT and |η| let a fixed number of fakes pass, as the DNNs before did. The T4 cut has a second limit for the T4s of prompt particles, because these are mostly duplicates of tracks with pixel hits.</li>
+<li><b>T3s as track candidates.</b> A T3 that is in no longer object becomes a track candidate if its displaced score is above 0.45 times its fake score (0.55 before). 0.45 is about the smallest value with no more fake tracks per event than with the previous cuts.</li>
+<li><b>Embeddings of T5s and pixel seeds.</b> They find duplicates by a small distance between two objects and are trained from random weights, with a script in place of the notebook. Two T5s that share a T3 are duplicates below a squared distance of 0.096 (0.25 before).</li>
+<li><b>Not trained again.</b> The DNN that links a pixel seed with a T3 or T5 (separate PR, <a href="https://github.com/SegmentLinking/cmssw/pull/311">#311</a>), the final track selection of the HLT, which is used as it is in #328, and the offline track selection.</li></ul>
+<h2 id="worse">6. What gets worse <a class="self" href="#worse" aria-label="link to this section">#</a></h2>
+<ul>
+<li><b>Displaced particles in QCD with at least 10 right hits.</b> From 20 to 45 cm about one point fewer, electrons up to two points. From 10 to 20 cm one point more without electrons.</li>
+<li><b>Displaced electrons.</b> An electron loses energy in the material, and its curvature changes on the way. Some of their T5s fail the curvature test, also at 5σ. In QCD fewer displaced electrons have at least 10 right hits, but more are found in total, with tracks of any length.</li>
+<li><b>Fake tracks from a T3 only.</b> 0.4 (ttbar) and 0.7 (QCD) more per event. The number of all fake tracks does not go up.</li>
+<li><b>Duplicates between 3 and 6 GeV.</b> The rate goes up by 0.1 points in both samples. Below 2 GeV it goes down by 0.1 points, where most duplicates are.</li>
+<li><b>True T4s at 2 to 5 GeV.</b> 88.0% of the ones with eight right hits pass, before 96.6% (ttbar). The previous cuts had no bending cut for T4s between 1 and 10 GeV. The final efficiency from 2 to 5 GeV does not go down, see the tables below.</li>
+<li><b>Fakes and duplicates in the offline tracks.</b> 1.7 (ttbar) and 1.5 (QCD) more fakes and 0.9 more duplicates per event, see <a href="#offline">section 7</a>.</li>
+<li><b>Not tested.</b> A dead barrel layer was not run with this version.</li></ul>
+<figure class="tab"><figcaption>Efficiency [%] with at least 10 right hits by the vertex radius.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">10 to 20 cm, without electrons</th><td>63.49</td><td>67.17</td><td>67.82</td><td>+0.65 ± 0.43</td></tr>
+<tr><th scope="row">20 to 30 cm, without electrons</th><td>44.61</td><td>47.08</td><td>47.38</td><td>+0.29 ± 0.62</td></tr>
+<tr><th scope="row">30 to 45 cm, without electrons</th><td>10.53</td><td>10.00</td><td>9.21</td><td>−0.79 ± 0.59</td></tr>
+<tr><th scope="row">10 to 20 cm, electrons</th><td>51.32</td><td>52.63</td><td>52.63</td><td>+0.00 ± 0.74</td></tr>
+<tr><th scope="row">20 to 30 cm, electrons</th><td>44.29</td><td>45.67</td><td>44.98</td><td>−0.69 ± 0.88</td></tr>
+<tr><th scope="row">30 to 45 cm, electrons</th><td>12.41</td><td>12.41</td><td>9.49</td><td>−2.92 ± 1.15</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">10 to 20 cm, without electrons</th><td>61.73</td><td>66.26</td><td>67.21</td><td>+0.95 ± 0.31</td></tr>
+<tr><th scope="row">20 to 30 cm, without electrons</th><td>41.60</td><td>51.68</td><td>50.82</td><td>−0.85 ± 0.33</td></tr>
+<tr><th scope="row">30 to 45 cm, without electrons</th><td>7.51</td><td>9.56</td><td>8.71</td><td>−0.85 ± 0.35</td></tr>
+<tr><th scope="row">10 to 20 cm, electrons</th><td>53.03</td><td>55.16</td><td>54.95</td><td>−0.21 ± 0.48</td></tr>
+<tr><th scope="row">20 to 30 cm, electrons</th><td>40.44</td><td>43.69</td><td>42.32</td><td>−1.37 ± 0.45</td></tr>
+<tr><th scope="row">30 to 45 cm, electrons</th><td>8.89</td><td>11.80</td><td>9.83</td><td>−1.97 ± 0.47</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Per event, and duplicate rates.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">fake tracks</th><td>17.10</td><td>22.26</td><td>22.24</td><td>−0.02 ± 0.11</td></tr>
+<tr><th scope="row">fake tracks from a T3 only</th><td>0.00</td><td>5.88</td><td>6.26</td><td>+0.38 ± 0.06</td></tr>
+<tr><th scope="row">duplicate rate below 2 GeV [%]</th><td>1.12</td><td>1.30</td><td>1.18</td><td>−0.12 ± 0.02</td></tr>
+<tr><th scope="row">duplicate rate from 3 to 6 GeV [%]</th><td>0.23</td><td>0.47</td><td>0.56</td><td>+0.10 ± 0.05</td></tr>
+<tr><th scope="row">duplicate rate above 6 GeV [%]</th><td>0.38</td><td>0.75</td><td>0.97</td><td>+0.22 ± 0.13</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">fake tracks</th><td>20.96</td><td>26.23</td><td>26.06</td><td>−0.17 ± 0.10</td></tr>
+<tr><th scope="row">fake tracks from a T3 only</th><td>0.00</td><td>6.62</td><td>7.28</td><td>+0.66 ± 0.06</td></tr>
+<tr><th scope="row">duplicate rate below 2 GeV [%]</th><td>1.11</td><td>1.29</td><td>1.19</td><td>−0.10 ± 0.01</td></tr>
+<tr><th scope="row">duplicate rate from 3 to 6 GeV [%]</th><td>0.22</td><td>0.43</td><td>0.54</td><td>+0.11 ± 0.04</td></tr>
+<tr><th scope="row">duplicate rate above 6 GeV [%]</th><td>0.39</td><td>0.73</td><td>0.71</td><td>−0.02 ± 0.05</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Prompt efficiency [%] by region.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">|η| below 0.8</th><td>93.38</td><td>93.93</td><td>94.05</td><td>+0.12 ± 0.05</td></tr>
+<tr><th scope="row">|η| 0.8 to 1.6</th><td>90.56</td><td>91.14</td><td>91.21</td><td>+0.08 ± 0.08</td></tr>
+<tr><th scope="row">|η| 1.6 to 2.8</th><td>89.97</td><td>89.90</td><td>90.13</td><td>+0.22 ± 0.07</td></tr>
+<tr><th scope="row">|η| 2.8 to 3.5</th><td>91.36</td><td>91.31</td><td>91.31</td><td>+0.00 ± 0.02</td></tr>
+<tr><th scope="row">pT 0.9 to 1.2 GeV</th><td>89.26</td><td>89.87</td><td>90.03</td><td>+0.16 ± 0.09</td></tr>
+<tr><th scope="row">pT 1.2 to 1.5 GeV</th><td>91.45</td><td>91.80</td><td>91.93</td><td>+0.13 ± 0.09</td></tr>
+<tr><th scope="row">pT 1.5 to 2 GeV</th><td>90.99</td><td>91.11</td><td>91.18</td><td>+0.08 ± 0.07</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>92.35</td><td>92.53</td><td>92.57</td><td>+0.05 ± 0.06</td></tr>
+<tr><th scope="row">pT 5 to 10 GeV</th><td>92.86</td><td>92.99</td><td>93.18</td><td>+0.19 ± 0.12</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>92.54</td><td>93.08</td><td>93.33</td><td>+0.25 ± 0.11</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">|η| below 0.8</th><td>91.08</td><td>92.10</td><td>92.39</td><td>+0.30 ± 0.05</td></tr>
+<tr><th scope="row">|η| 0.8 to 1.6</th><td>88.97</td><td>89.67</td><td>89.84</td><td>+0.17 ± 0.09</td></tr>
+<tr><th scope="row">|η| 1.6 to 2.8</th><td>89.79</td><td>89.71</td><td>89.82</td><td>+0.11 ± 0.07</td></tr>
+<tr><th scope="row">|η| 2.8 to 3.5</th><td>90.17</td><td>90.12</td><td>90.12</td><td>+0.00 ± 0.02</td></tr>
+<tr><th scope="row">pT 0.9 to 1.2 GeV</th><td>89.77</td><td>90.30</td><td>90.45</td><td>+0.15 ± 0.08</td></tr>
+<tr><th scope="row">pT 1.2 to 1.5 GeV</th><td>91.82</td><td>92.17</td><td>92.19</td><td>+0.02 ± 0.07</td></tr>
+<tr><th scope="row">pT 1.5 to 2 GeV</th><td>91.55</td><td>91.97</td><td>92.00</td><td>+0.03 ± 0.07</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>92.53</td><td>92.83</td><td>92.85</td><td>+0.02 ± 0.05</td></tr>
+<tr><th scope="row">pT 5 to 10 GeV</th><td>92.76</td><td>93.27</td><td>93.32</td><td>+0.05 ± 0.08</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>87.27</td><td>88.74</td><td>89.35</td><td>+0.61 ± 0.10</td></tr>
+</tbody></table></div></figure>
+
+<figure class="tab"><figcaption>Efficiency [%] from 2.5 to 60 cm by region.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">|η| below 0.8</th><td>69.82</td><td>81.98</td><td>82.04</td><td>+0.05 ± 0.23</td></tr>
+<tr><th scope="row">|η| 0.8 to 1.6</th><td>72.53</td><td>80.54</td><td>80.73</td><td>+0.19 ± 0.38</td></tr>
+<tr><th scope="row">|η| 1.6 to 2.8</th><td>75.75</td><td>76.17</td><td>76.06</td><td>−0.10 ± 0.45</td></tr>
+<tr><th scope="row">pT 0.9 to 1.2 GeV</th><td>57.40</td><td>69.74</td><td>70.19</td><td>+0.44 ± 0.37</td></tr>
+<tr><th scope="row">pT 1.2 to 1.5 GeV</th><td>68.75</td><td>78.75</td><td>78.39</td><td>−0.36 ± 0.51</td></tr>
+<tr><th scope="row">pT 1.5 to 2 GeV</th><td>73.14</td><td>83.52</td><td>83.81</td><td>+0.29 ± 0.34</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>79.41</td><td>87.01</td><td>87.12</td><td>+0.11 ± 0.35</td></tr>
+<tr><th scope="row">pT 5 to 10 GeV</th><td>85.35</td><td>90.45</td><td>89.65</td><td>−0.80 ± 0.66</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>77.51</td><td>82.31</td><td>82.53</td><td>+0.22 ± 0.72</td></tr>
+<tr class="grp"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">|η| below 0.8</th><td>64.67</td><td>74.91</td><td>76.07</td><td>+1.17 ± 0.16</td></tr>
+<tr><th scope="row">|η| 0.8 to 1.6</th><td>68.94</td><td>76.56</td><td>77.03</td><td>+0.47 ± 0.32</td></tr>
+<tr><th scope="row">|η| 1.6 to 2.8</th><td>73.98</td><td>75.26</td><td>75.50</td><td>+0.23 ± 0.47</td></tr>
+<tr><th scope="row">pT 0.9 to 1.2 GeV</th><td>55.61</td><td>68.51</td><td>69.88</td><td>+1.37 ± 0.29</td></tr>
+<tr><th scope="row">pT 1.2 to 1.5 GeV</th><td>64.30</td><td>76.42</td><td>77.01</td><td>+0.60 ± 0.38</td></tr>
+<tr><th scope="row">pT 1.5 to 2 GeV</th><td>69.07</td><td>79.88</td><td>80.88</td><td>+0.99 ± 0.33</td></tr>
+<tr><th scope="row">pT 2 to 5 GeV</th><td>72.32</td><td>80.96</td><td>82.43</td><td>+1.47 ± 0.25</td></tr>
+<tr><th scope="row">pT 5 to 10 GeV</th><td>69.94</td><td>78.01</td><td>78.70</td><td>+0.69 ± 0.40</td></tr>
+<tr><th scope="row">pT above 10 GeV</th><td>59.79</td><td>66.89</td><td>67.48</td><td>+0.59 ± 0.42</td></tr>
+</tbody></table></div></figure>
+
+<h2 id="offline">7. Offline tracking <a class="self" href="#offline" aria-label="link to this section">#</a></h2>
+<p>The offline tracking uses the same LST. Its own selection of tracks is not trained again. Workflow 34634.711, tracking-only steps. The events are of the same datasets, 5 files of ttbar and 6 of QCD, but not the ones of section 1. The cuts were chosen with HLT runs on part of these files, so they are no independent test.</p>
+<figure class="tab"><figcaption>Offline generalTracks. Efficiency by the vertex radius, and rates.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th></tr></thead><tbody>
+<tr class="grp"><th colspan="4">ttbar, 500 events</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>92.83</td><td>93.06</td><td>93.10</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>73.97</td><td>79.68</td><td>79.68</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>66.20</td><td>71.46</td><td>71.99</td></tr>
+<tr><th scope="row">r 30 to 63 cm</th><td>40.32</td><td>43.90</td><td>45.89</td></tr>
+<tr><th scope="row">r 2.5 to 63 cm</th><td>65.65</td><td>70.85</td><td>71.37</td></tr>
+<tr><th scope="row">r 2.5 to 63 cm, before the offline selection</th><td>68.93</td><td>80.02</td><td>81.02</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>7.75</td><td>7.76</td><td>7.78</td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>0.83</td><td>0.86</td><td>0.88</td></tr>
+<tr><th scope="row">fakes per event</th><td>385.59</td><td>387.72</td><td>389.46</td></tr>
+<tr><th scope="row">duplicates per event</th><td>41.17</td><td>43.03</td><td>43.90</td></tr>
+<tr class="grp"><th colspan="4">QCD, 300 events</th></tr>
+<tr><th scope="row">prompt, r below 2.5 cm</th><td>90.87</td><td>91.59</td><td>91.95</td></tr>
+<tr><th scope="row">r 2.5 to 10 cm</th><td>75.52</td><td>80.67</td><td>80.92</td></tr>
+<tr><th scope="row">r 10 to 30 cm</th><td>62.02</td><td>69.67</td><td>69.74</td></tr>
+<tr><th scope="row">r 30 to 63 cm</th><td>31.80</td><td>36.82</td><td>39.13</td></tr>
+<tr><th scope="row">r 2.5 to 63 cm</th><td>57.48</td><td>63.84</td><td>64.54</td></tr>
+<tr><th scope="row">r 2.5 to 63 cm, before the offline selection</th><td>61.11</td><td>72.49</td><td>74.12</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>7.77</td><td>7.77</td><td>7.79</td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>0.82</td><td>0.85</td><td>0.87</td></tr>
+<tr><th scope="row">fakes per event</th><td>388.16</td><td>389.98</td><td>391.52</td></tr>
+<tr><th scope="row">duplicates per event</th><td>40.99</td><td>42.79</td><td>43.71</td></tr>
+</tbody></table></div></figure>
+
+<p>The offline tracks have more fakes and duplicates with the new cuts. Per event there are 1.74 ± 0.09 (ttbar) and 1.54 ± 0.26 (QCD) more fakes, which is 0.4% of all, and 0.87 ± 0.15 and 0.92 ± 0.47 more duplicates, which is 2%. There are also 7 more true tracks per event. The error is from the spread of the files.</p>
+<p>Plots of <a href="../offline_ttbar/index.html">ttbar</a> and <a href="../offline_qcd/index.html">QCD</a>.</p>
+<h2 id="timing">8. Timing and memory <a class="self" href="#timing" aria-label="link to this section">#</a></h2>
+<figure class="tab"><figcaption>Full HLT menu with 200 pileup. AMD EPYC 9654 with 192 threads and NVIDIA L40. 16 jobs (CPU menu) and 12 jobs (GPU menu) with 16 threads, the versions alternate. Mean of 2 runs per version, 3 for the GPU menu on ttbar, 5 for the GPU menu on QCD (release 2). ± is half of the spread of the runs.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>previous cuts</th><th>new cuts</th><th>change by this PR</th></tr></thead><tbody>
+<tr class="grp"><th colspan="5">CPU menu, ttbar</th></tr>
+<tr><th scope="row">LST [ms per event]</th><td>412.5</td><td>460.8</td><td>442.8</td><td>−18.0 ± 0.1 (−3.9%)</td></tr>
+<tr><th scope="row">whole tracking [ms per event]</th><td>1106</td><td>1163</td><td>1133</td><td>−30 ± 11 (−2.6%)</td></tr>
+<tr><th scope="row">whole menu [ms per event]</th><td>8442</td><td>8440</td><td>8293</td><td>−147 ± 88 (−1.7%)</td></tr>
+<tr><th scope="row">throughput [events per second]</th><td>28.55</td><td>28.40</td><td>28.60</td><td>+0.20 ± 0.10 (+0.7%)</td></tr>
+<tr><th scope="row">host memory per job at the peak [GiB]</th><td>9.56</td><td>9.50</td><td>9.47</td><td>−0.03 ± 0.05 (−0.3%)</td></tr>
+<tr class="grp"><th colspan="5">CPU menu, QCD</th></tr>
+<tr><th scope="row">LST [ms per event]</th><td>1781.9</td><td>2078.0</td><td>1401.8</td><td>−676.1 ± 17.6 (−32.5%)</td></tr>
+<tr><th scope="row">whole tracking [ms per event]</th><td>2847</td><td>3156</td><td>2526</td><td>−630 ± 20 (−20.0%)</td></tr>
+<tr><th scope="row">whole menu [ms per event]</th><td>13427</td><td>13622</td><td>13475</td><td>−148 ± 41 (−1.1%)</td></tr>
+<tr><th scope="row">throughput [events per second]</th><td>17.35</td><td>17.00</td><td>17.60</td><td>+0.60 ± 0.00 (+3.5%)</td></tr>
+<tr><th scope="row">host memory per job at the peak [GiB]</th><td>10.58</td><td>10.76</td><td>10.46</td><td>−0.30 ± 0.04 (−2.8%)</td></tr>
+<tr class="grp"><th colspan="5">GPU menu, ttbar</th></tr>
+<tr><th scope="row">LST [ms per event]</th><td>10.9</td><td>12.2</td><td>11.0</td><td>−1.3 ± 0.2 (−10.5%)</td></tr>
+<tr><th scope="row">whole tracking [ms per event]</th><td>498</td><td>508</td><td>512</td><td>+4 ± 7 (+0.7%)</td></tr>
+<tr><th scope="row">whole menu [ms per event]</th><td>3724</td><td>3730</td><td>3765</td><td>+34 ± 49 (+0.9%)</td></tr>
+<tr><th scope="row">throughput [events per second]</th><td>48.47</td><td>48.40</td><td>48.37</td><td>−0.03 ± 0.30 (−0.1%)</td></tr>
+<tr><th scope="row">peak GPU memory, all jobs together [GiB]</th><td>31.1</td><td>32.2</td><td>31.2</td><td>−1.0 ± 0.7 (−3.2%)</td></tr>
+<tr><th scope="row">mean GPU memory, all jobs together [GiB]</th><td>28.6</td><td>29.4</td><td>29.1</td><td>−0.2 ± 0.5 (−0.9%)</td></tr>
+<tr><th scope="row">host memory per job at the peak [GiB]</th><td>10.17</td><td>10.19</td><td>10.14</td><td>−0.04 ± 0.14 (−0.4%)</td></tr>
+<tr class="grp"><th colspan="5">GPU menu, QCD</th></tr>
+<tr><th scope="row">LST [ms per event]</th><td>42.2</td><td>41.2</td><td>29.4</td><td>−11.7 ± 1.1 (−28.5%)</td></tr>
+<tr><th scope="row">whole tracking [ms per event]</th><td>808</td><td>824</td><td>813</td><td>−11 ± 34 (−1.4%)</td></tr>
+<tr><th scope="row">whole menu [ms per event]</th><td>5611</td><td>5700</td><td>5672</td><td>−28 ± 243 (−0.5%)</td></tr>
+<tr><th scope="row">throughput [events per second]</th><td>31.65</td><td>31.16</td><td>31.16</td><td>+0.00 ± 0.50 (+0.0%)</td></tr>
+<tr><th scope="row">peak GPU memory, all jobs together [GiB]</th><td>35.0</td><td>34.7</td><td>35.8</td><td>+1.1 ± 1.9 (+3.3%)</td></tr>
+<tr><th scope="row">mean GPU memory, all jobs together [GiB]</th><td>32.6</td><td>32.1</td><td>33.4</td><td>+1.3 ± 2.5 (+4.2%)</td></tr>
+<tr><th scope="row">host memory per job at the peak [GiB]</th><td>10.35</td><td>10.13</td><td>10.19</td><td>+0.07 ± 0.21 (+0.6%)</td></tr>
+</tbody></table></div></figure>
+
+<p><b>GPU memory.</b> When several events are processed at the same time, the peak depends on which modules run together, so it changes from run to run by some hundred MiB per job. With one event at a time the peak is the same in every run.</p>
+<figure class="tab"><figcaption>Peak GPU memory of one job with the GPU menu, NVIDIA L4.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>previous cuts</th><th>new cuts</th></tr></thead><tbody>
+<tr><th scope="row">one thread, 100 QCD events, 2 runs [MiB]</th><td>956</td><td>938</td></tr>
+<tr><th scope="row">8 threads, 300 ttbar events, 4 runs [MiB]</th><td>2714 ± 143</td><td>2537 ± 100</td></tr>
+<tr><th scope="row">8 threads, 300 QCD events, 4 runs [MiB]</th><td>2681 ± 99</td><td>2892 ± 115</td></tr>
+</tbody></table></div></figure>
+
+<p>On the CPU LST needs less time because fewer T5s have to be built and judged by the T5 DNN. In QCD this was the largest part of LST with the previous cuts. Against the release LST is still slower in ttbar, because #327 looks at more T3s.</p>
+<h2 id="tried">9. Why the limit is 5σ <a class="self" href="#tried" aria-label="link to this section">#</a></h2>
+<p>Tighter limits remove more fakes in front of the DNNs, but they cost long tracks. An earlier version had 3σ, χ² below 7 and smaller hit errors in the endcap and the tilted barrel. With all DNNs trained for it, the efficiency from 2.5 to 60 cm with at least 10 right hits went down by 1.10 ± 0.33 points in ttbar and 1.16 ± 0.18 in QCD. With the present limits it changes by −0.15 ± 0.28 and −0.47 ± 0.16 on the same events (310 ttbar and 500 QCD, not the ones of section 1).</p>
+<p>A second limit, tighter when the track gets straighter and wider when it bends more, as electrons do, was not better for the final tracks. One limit is simpler.</p>
+</body></html>
